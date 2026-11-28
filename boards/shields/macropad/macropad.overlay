@@ -86,6 +86,9 @@
 &pro_micro_i2c {
     status = "okay";
 
+&pro_micro_i2c {
+    status = "okay";
+
     oled: ssd1306@3c {
         compatible = "solomon,ssd1306fb";
         reg = <0x3c>;
@@ -98,11 +101,8 @@
         display-offset = <0>;
         multiplex-ratio = <31>;
 
-        segment-remap;
-        com-invdir;
         com-sequential;
-
-        prechargep = <0x22>;
+        prechargep = <0xF1>;
 
         status = "okay";
     };
