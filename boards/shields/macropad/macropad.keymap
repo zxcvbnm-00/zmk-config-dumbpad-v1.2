@@ -6,10 +6,13 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
 
+/ {
+    keymap {
+        compatible = "zmk,keymap";
         // ========================================================
         // LAYER 0 - MEDIA
         // ========================================================
-        media_layer {
+        default_layer {
             display-name = "MEDIA";
 
             bindings = <
