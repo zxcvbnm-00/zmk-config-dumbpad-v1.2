@@ -1,5 +1,3 @@
-// This file was generated from a template. Edit it to match your keyboard.
-// See https://zmk.dev/docs/development/hardware-integration/new-shield for more instructions.
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
@@ -9,6 +7,7 @@
 / {
     keymap {
         compatible = "zmk,keymap";
+
         // ========================================================
         // LAYER 0 - MEDIA
         // ========================================================
@@ -19,12 +18,15 @@
                 &mo 3           &kp LS(PG_UP)    &kp SPACE      &kp LS(PG_DN)
                 &mo 2           &kp PG_UP        &kp LC(LS(LA(M))) &kp PG_DN
                 &mo 1           &kp LEFT         &kp C_MUTE    &kp RIGHT
-                &to 1           &kp LALT         &kp C_PREV    &kp C_PP    &kp C_NEXT
+
+                // 4 tombol bagian bawah
+                &kp LALT        &kp C_PREV       &kp C_PP      &kp C_NEXT
+
+                // Tombol tengah EC11 - pindah ke NUMPAD
+                &to 1
             >;
 
-            // Rotary:
-            // Clockwise        = Volume Up
-            // Counter-Clockwise = Volume Down
+            // Rotary: Volume Up / Volume Down
             sensor-bindings = <
                 &inc_dec_kp C_VOL_UP C_VOL_DN
             >;
@@ -40,12 +42,15 @@
                 &mo 3           &kp KP_N7        &kp KP_N8     &kp KP_N9
                 &kp BSPC        &kp KP_N4        &kp KP_N5     &kp KP_N6
                 &kp TAB         &kp KP_N1        &kp KP_N2     &kp KP_N3
-                &to 2           &kp LCTRL        &kp KP_DOT    &kp KP_N0   &kp KP_ENTER
+
+                // 4 tombol bagian bawah
+                &kp LCTRL       &kp KP_DOT       &kp KP_N0     &kp KP_ENTER
+
+                // Tombol tengah EC11 - pindah ke LAYER 2
+                &to 2
             >;
 
-            // Rotary:
-            // Clockwise        = Right Arrow
-            // Counter-Clockwise = Left Arrow
+            // Rotary: Right / Left Arrow
             sensor-bindings = <
                 &inc_dec_kp RIGHT LEFT
             >;
@@ -58,10 +63,14 @@
             display-name = "LAYER 2";
 
             bindings = <
-                &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+
+                &trans &trans &trans &trans
+
+                // Tombol tengah EC11 - kembali ke MEDIA
+                &to 0
             >;
 
             sensor-bindings = <
@@ -76,10 +85,14 @@
             display-name = "LAYER 3";
 
             bindings = <
-                &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+
+                &trans &trans &trans &trans
+
+                // Tombol tengah EC11 - kembali ke MEDIA
+                &to 0
             >;
 
             sensor-bindings = <
